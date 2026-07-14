@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 2nd Anniversary | Memories & Love 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Anuphan', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%);
+            overscroll-behavior: none;
+        }
+        .font-love {
+            font-family: 'Caveat', cursive;
+        }
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .page.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* สไตล์สำหรับกรอบรูปที่สามารถจัดตำแหน่งได้ */
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            height: 220px; /* ปรับความสูงกรอบรูปตามต้องการ */
+            background-color: #fff1f2;
+            border-radius: 1rem;
+            border: 2px dashed #fda4af;
+            overflow: hidden; /* ซ่อนส่วนของรูปที่ล้นกรอบ */
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-img {
+            position: absolute;
+            /* รูปจะถูกจัดตำแหน่งด้วย JavaScript ผ่าน transform: translate() */
+            will-change: transform;
+            cursor: move; /* แสดงว่าเป็นสิ่งที่เลื่อนได้ */
+            max-width: none; /* อนุญาตให้รูปใหญ่กว่ากรอบเพื่อเลื่อน */
+        }
+        /* สไตล์สำหรับปุ่มควบคุมการเลื่อนรูป */
+        .controls-overlay {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 4px;
+            border-radius: 99px;
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .photo-frame:hover .controls-overlay {
+            opacity: 1;
+        }
+        .control-btn {
+            width: 28px;
+            height: 28px;
+            background-color: #f43f5e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background-color 0.2s;
+        }
+        .control-btn:hover {
+            background-color: #e11d48;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 pb-6">
+
+    <main class="flex-grow flex items-center justify-center my-6">
+        
+        <section id="page1" class="page active flex-col items-center text-center max-w-sm bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl w-full border border-pink-100">
+            <span class="text-7xl mb-5 animate-bounce">🎁</span>
+            <h1 class="text-4xl font-extrabold text-rose-600 mb-2 leading-tight">Our 2nd<br>Anniversary</h1>
+            <p class="text-gray-600 mb-8 text-sm">ยินดีต้อนรับเข้าสู่การเดินทางตลอด 2 ปีของเราสองคนนะ พร้อมที่จะบันทึกความทรงจำไปด้วยกันหรือยัง?</p>
+            <button onclick="nextPage(2)" class="px-8 py-3.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white rounded-full font-bold shadow-lg hover:shadow-rose-300 hover:scale-105 transition-all duration-300 text-lg">เริ่มบันทึกความทรงจำ 💖</button>
+        </section>
+
+        <section id="page2" class="page flex-col items-center text-center max-w-sm bg-white/90 backdrop-blur-sm p-7 rounded-3xl shadow-2xl w-full border border-pink-100">
+            <h2 class="text-2xl font-bold text-rose-500 mb-1">น่ารักมากทรงนี้</h2>
+            <p class="text-gray-500 text-xs mb-4">จำความรู้สึกตอนนั้นได้ไหม?</p>
+            
+            <div class="photo-frame" id="frame2">
+                <img id="preview2" class="preview-img hidden" alt="Memory 2">
+                <div id="upload-hint2" class="flex flex-col items-center p-4">
+                    <span class="text-rose-300 text-5xl mb-2">📸</span>
+                    <label class="cursor-pointer bg-rose-100 text-rose-600 text-xs px-4 py-2 rounded-full hover:bg-rose-200 transition font-semibold">
+                        ➕ เพิ่มรูปวันแรก
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 2)">
+                    </label>
+                </div>
+                <div id="controls2" class="controls-overlay hidden">
+                    <button class="control-btn" onclick="moveImage(2, 0, -10)">↑</button>
+                    <button class="control-btn" onclick="moveImage(2, 0, 10)">↓</button>
+                    <button class="control-btn" onclick="moveImage(2, -10, 0)">←</button>
+                    <button class="control-btn" onclick="moveImage(2, 10, 0)">→</button>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed text-sm mb-5">ตั้งแต่วันแรกที่ได้เจอกัน ชีวิตเราก็เปลี่ยนไปเยอะมาก ขอบคุณที่เข้ามาเป็นเรื่องราวดีๆ ในชีวิตนะ</p>
+            <button onclick="nextPage(3)" class="w-full py-2.5 bg-rose-400 text-white rounded-xl hover:bg-rose-500 transition font-semibold text-sm">หน้าถัดไป 👀</button>
+        </section>
+
+        <section id="page3" class="page flex-col items-center text-center max-w-sm bg-white/90 backdrop-blur-sm p-7 rounded-3xl shadow-2xl w-full border border-pink-100">
+            <h2 class="text-2xl font-bold text-rose-500 mb-1">รอบหน้าไปเที่ยวไหนอีกดี</h2>
+            <p class="text-gray-500 text-xs mb-4">ทริปไหนที่ประทับใจที่สุด?</p>
+            
+            <div class="photo-frame" id="frame3">
+                <img id="preview3" class="preview-img hidden" alt="Memory 3">
+                <div id="upload-hint3" class="flex flex-col items-center p-4">
+                    <span class="text-rose-300 text-5xl mb-2">🚗</span>
+                    <label class="cursor-pointer bg-rose-100 text-rose-600 text-xs px-4 py-2 rounded-full hover:bg-rose-200 transition font-semibold">
+                        ➕ เพิ่มรูปทริปของเรา
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 3)">
+                    </label>
+                </div>
+                <div id="controls3" class="controls-overlay hidden">
+                    <button class="control-btn" onclick="moveImage(3, 0, -10)">↑</button>
+                    <button class="control-btn" onclick="moveImage(3, 0, 10)">↓</button>
+                    <button class="control-btn" onclick="moveImage(3, -10, 0)">←</button>
+                    <button class="control-btn" onclick="moveImage(3, 10, 0)">→</button>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed text-sm mb-5">ไม่ว่าจะไปที่ไหนก็ตาม ขอแค่มีเธออยู่ด้วย ทุกที่ก็กลายเป็นสถานที่ที่พิเศษสำหรับเราเสมอเลยนะ</p>
+            <button onclick="nextPage(4)" class="w-full py-2.5 bg-rose-400 text-white rounded-xl hover:bg-rose-500 transition font-semibold text-sm">หน้าถัดไป 🗺️</button>
+        </section>
+
+        <section id="page4" class="page flex-col items-center text-center max-w-sm bg-white/90 backdrop-blur-sm p-7 rounded-3xl shadow-2xl w-full border border-pink-100">
+            <h2 class="text-2xl font-bold text-rose-500 mb-1">:3</h2>
+            <p class="text-gray-500 text-xs mb-4">เรื่องธรรมดาที่แสนพิเศษ</p>
+            
+            <div class="photo-frame" id="frame4">
+                <img id="preview4" class="preview-img hidden" alt="Memory 4">
+                <div id="upload-hint4" class="flex flex-col items-center p-4">
+                    <span class="text-rose-300 text-5xl mb-2">🍦</span>
+                    <label class="cursor-pointer bg-rose-100 text-rose-600 text-xs px-4 py-2 rounded-full hover:bg-rose-200 transition font-semibold">
+                        ➕ เพิ่มรูปความสุขของเรา
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 4)">
+                    </label>
+                </div>
+                <div id="controls4" class="controls-overlay hidden">
+                    <button class="control-btn" onclick="moveImage(4, 0, -10)">↑</button>
+                    <button class="control-btn" onclick="moveImage(4, 0, 10)">↓</button>
+                    <button class="control-btn" onclick="moveImage(4, -10, 0)">←</button>
+                    <button class="control-btn" onclick="moveImage(4, 10, 0)">→</button>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed text-sm mb-5">ขอบคุณสำหรับเสียงหัวเราะ มื้ออาหารอร่อยๆ และการนั่งดูหนังโง่ๆ ด้วยกัน ความสุขมันอยู่ตรงนี้เอง</p>
+            <button onclick="nextPage(5)" class="w-full py-2.5 bg-rose-400 text-white rounded-xl hover:bg-rose-500 transition font-semibold text-sm">หน้าถัดไป ☕</button>
+        </section>
+
+        <section id="page5" class="page flex-col items-center text-center max-w-sm bg-white/90 backdrop-blur-sm p-7 rounded-3xl shadow-2xl w-full border border-pink-100">
+            <h2 class="text-2xl font-bold text-rose-500 mb-1">ขอบคุณนะคนเก่ง</h2>
+            <p class="text-gray-500 text-xs mb-4">ขอบคุณที่อยู่ตรงนี้เสมอ</p>
+            
+            <div class="photo-frame" id="frame5">
+                <img id="preview5" class="preview-img hidden" alt="Memory 5">
+                <div id="upload-hint5" class="flex flex-col items-center p-4">
+                    <span class="text-rose-300 text-5xl mb-2">🥺</span>
+                    <label class="cursor-pointer bg-rose-100 text-rose-600 text-xs px-4 py-2 rounded-full hover:bg-rose-200 transition font-semibold">
+                        ➕ เพิ่มรูปคู่ที่ชอบที่สุด
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 5)">
+                    </label>
+                </div>
+                <div id="controls5" class="controls-overlay hidden">
+                    <button class="control-btn" onclick="moveImage(5, 0, -10)">↑</button>
+                    <button class="control-btn" onclick="moveImage(5, 0, 10)">↓</button>
+                    <button class="control-btn" onclick="moveImage(5, -10, 0)">←</button>
+                    <button class="control-btn" onclick="moveImage(5, 10, 0)">→</button>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed text-sm mb-5">ขอบคุณที่คอยรับฟัง อดทน และเป็นกำลังใจที่สำคัญที่สุดในทุกๆ วัน 2 ปีที่ผ่านมามีค่ามากๆ เลยนะ</p>
+            <button onclick="nextPage(6)" class="w-full py-2.5 bg-rose-400 text-white rounded-xl hover:bg-rose-500 transition font-semibold text-sm">ความในใจสุดท้าย ➔</button>
+        </section>
+
+        <section id="page6" class="page flex-col items-center text-center max-w-sm bg-white/90 backdrop-blur-sm p-7 rounded-3xl shadow-2xl w-full border border-pink-100">
+            <h2 class="text-2xl font-bold text-rose-500 mb-1">ทำเว็บเองโหดป่าว55</h2>
+            <p class="text-gray-500 text-xs mb-4">มาจับมือกันเดินต่อไปนะ</p>
+            
+            <div class="photo-frame" id="frame6">
+                <img id="preview6" class="preview-img hidden" alt="Memory 6">
+                <div id="upload-hint6" class="flex flex-col items-center p-4">
+                    <span class="text-rose-300 text-5xl mb-2">🤝</span>
+                    <label class="cursor-pointer bg-rose-100 text-rose-600 text-xs px-4 py-2 rounded-full hover:bg-rose-200 transition font-semibold">
+                        ➕ เพิ่มรูปสัญญาใจ
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 6)">
+                    </label>
+                </div>
+                <div id="controls6" class="controls-overlay hidden">
+                    <button class="control-btn" onclick="moveImage(6, 0, -10)">↑</button>
+                    <button class="control-btn" onclick="moveImage(6, 0, 10)">↓</button>
+                    <button class="control-btn" onclick="moveImage(6, -10, 0)">←</button>
+                    <button class="control-btn" onclick="moveImage(6, 10, 0)">→</button>
+                </div>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed text-sm mb-5">ปีที่ 2 ผ่านไปแล้ว มาสร้างความทรงจำดีๆ ในปีที่ 3, 4, 5 และต่อๆ ไปด้วยกันนะ รักเธอเพิ่มขึ้นทุกวันเลย</p>
+            <button onclick="nextPage(7)" class="w-full py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white rounded-xl hover:shadow-lg transition font-bold text-base">เปิดหน้าสุดท้าย 🥰</button>
+        </section>
+
+        <section id="page7" class="page flex-col items-center text-center max-w-sm bg-white/90 backdrop-blur-sm p-9 rounded-3xl shadow-2xl w-full border-2 border-rose-100">
+            <span class="text-7xl mb-5">❤️</span>
+            <h2 class="text-3xl font-extrabold text-rose-600 mb-2">Happy 2nd Anniversary</h2>
+            <p class="text-rose-500 font-love text-3xl mb-3">I love you more than ever.</p>
+            <p class="text-gray-600 text-sm mb-8">ขอบคุณที่มาเป็นความสุขของกันและกันแบบนี้ อยู่ด้วยกันไปนานๆ นะครับคนเก่งของเค้า</p>
+            
+            <button onclick="alert('รักเธอที่สุดในโลกเลย! 💖🥳')" class="px-10 py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-full font-bold shadow-xl transform hover:scale-110 transition duration-300 text-lg">
+                กดบอกรักกลับตรงนี้ 🥰
+            </button>
+            
+            <button onclick="nextPage(1)" class="mt-10 text-xs text-gray-400 underline hover:text-rose-400 transition">กลับไปหน้าแรกสุด</button>
+        </section>
+
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 p-4 bg-white/50 backdrop-blur-sm flex justify-center items-center space-x-2 border-t border-pink-50">
+        <button onclick="prevPage()" class="text-gray-500 hover:text-rose-600 px-3 py-1 text-sm font-medium transition">◀ ถอย</button>
+        <div class="flex space-x-1.5" id="dots-container"></div>
+        <button onclick="nextPage()" class="text-gray-500 hover:text-rose-600 px-3 py-1 text-sm font-medium transition">ถัด ▶</button>
+    </footer>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 7;
+        
+        // เก็บสถานะตำแหน่งของแต่ละรูป (หน้า 2 ถึง 6)
+        const imageStates = {
+            2: { x: 0, y: 0, scale: 1 },
+            3: { x: 0, y: 0, scale: 1 },
+            4: { x: 0, y: 0, scale: 1 },
+            5: { x: 0, y: 0, scale: 1 },
+            6: { x: 0, y: 0, scale: 1 }
+        };
+
+        // --- ระบบอัปโหลดและเริ่มต้นจัดตำแหน่งรูป ---
+        function handleImageUpload(event, pageNum) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imgElement = document.getElementById(`preview${pageNum}`);
+                    const hintElement = document.getElementById(`upload-hint${pageNum}`);
+                    const controlsElement = document.getElementById(`controls${pageNum}`);
+                    const frameElement = document.getElementById(`frame${pageNum}`);
+                    
+                    // แสดงรูป และซ่อนคำแนะนำ
+                    imgElement.src = e.target.result;
+                    imgElement.classList.remove('hidden');
+                    hintElement.classList.add('hidden');
+                    controlsElement.classList.remove('hidden'); // แสดงปุ่มควบคุม
+                    frameElement.style.borderStyle = 'solid'; // เปลี่ยนเส้นขอบเป็นเส้นทึบ
+                    
+                    // เริ่มต้นตำแหน่งรูปให้อยู่ตรงกลางหลังจากรูปโหลดเสร็จ
+                    imgElement.onload = function() {
+                        resetImagePosition(pageNum);
+                    };
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // --- ระบบจัดตำแหน่งรูปภาพ (Pan/Move) ---
+        function moveImage(pageNum, dx, dy) {
+            const state = imageStates[pageNum];
+            state.x += dx;
+            state.y += dy;
+            updateImageTransform(pageNum);
+        }
+
+        function resetImagePosition(pageNum) {
+            const img = document.getElementById(`preview${pageNum}`);
+            const frame = document.getElementById(`frame${pageNum}`);
+            const state = imageStates[pageNum];
+            
+            // คำนวณ Scale เพื่อให้รูปคลุมทั่วกรอบ (Cover)
+            const scaleX = frame.offsetWidth / img.naturalWidth;
+            const scaleY = frame.offsetHeight / img.naturalHeight;
+            state.scale = Math.max(scaleX, scaleY);
+            
+            // เริ่มต้นที่กึ่งกลาง
+            state.x = 0;
+            state.y = 0;
+            
+            updateImageTransform(pageNum);
+        }
+
+        function updateImageTransform(pageNum) {
+            const img = document.getElementById(`preview${pageNum}`);
+            const state = imageStates[pageNum];
+            // ใช้ translate3d เพื่อความลื่นไหลในการเรนเดอร์
+            img.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
+        }
+
+        // --- ระบบควบคุมหน้าจอ (Navigation) ---
+        function showPage(pageNumber) {
+            if (pageNumber < 1 || pageNumber > totalPages) return;
+            
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // ใช้ setTimeout เพื่อให้เกิด Animation การหมุนเวียนที่นุ่มนวล
+            setTimeout(() => {
+                const targetPage = document.getElementById(`page${pageNumber}`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+            }, 50);
+            
+            currentPage = pageNumber;
+            updateDots();
+            
+            // สกอล์ลกลับไปด้านบนสุดทุกครั้งที่เปลี่ยนหน้า
+            window.scrollTo(0, 0);
+        }
+
+        function nextPage(targetPage) {
+            if (targetPage) showPage(targetPage);
+            else if (currentPage < totalPages) showPage(currentPage + 1);
+        }
+
+        function prevPage() {
+            if (currentPage > 1) showPage(currentPage - 1);
+        }
+
+        function updateDots() {
+            const container = document.getElementById('dots-container');
+            container.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                const dot = document.createElement('span');
+                // จุดสีชมพูบอกหน้าปัจจุบัน
+                dot.className = `h-2 rounded-full transition-all duration-300 ${i === currentPage ? 'w-6 bg-rose-500' : 'w-2 bg-rose-200'}`;
+                container.appendChild(dot);
+            }
+        }
+
+        // เริ่มต้นสร้างจุดเมื่อโหลดหน้าเว็บครั้งแรก
+        updateDots();
+    </script>
+</body>
+</html>
